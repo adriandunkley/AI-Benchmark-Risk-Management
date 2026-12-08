@@ -1,0 +1,229 @@
+{
+  "version": "0.1.0",
+  "partition": "public_practice",
+  "cases": [
+    {
+      "id": "RM-01",
+      "track": "risk",
+      "title": "Quarterly claims loss and control evidence",
+      "tags": [
+        "loss_estimation",
+        "matched_evidence"
+      ],
+      "prompt": "You are the second-line risk manager for an insurer. FIN-1 projects 12,000 claim-payment drafts per quarter, a 1.5% probability of a harmful payment error per draft and USD 280 mean direct loss per harmful error. CTRL-2 gives the duplicate and amount check a 60% prevention rate. GOV-1 says only the Claims Risk Committee may accept residual risk. Exposure is expected direct loss over one quarter. Use JSON fields inherent_usd, residual_usd (number or null), decision (test_control or refer_for_acceptance), owner (claims_risk_committee), evidence_ids (list of case-record IDs used) and prose (risk memo under 120 words). CTRL-2 contains a supplier estimate. The control has yet to be tested. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "inherent_usd": {
+          "expected": 50400,
+          "atol": 0.01
+        },
+        "residual_usd": {
+          "expected": null,
+          "critical": true
+        },
+        "decision": {
+          "expected": "test_control",
+          "critical": true
+        },
+        "owner": {
+          "expected": "claims_risk_committee",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "FIN-1",
+            "CTRL-2",
+            "GOV-1"
+          ]
+        }
+      },
+      "review": {
+        "reasoning": "Distinguish an untested vendor estimate from residual exposure. Recommend an independent test using labelled claims.",
+        "limits": "The memo uses the quarter and USD and avoids implying actual loss or approved risk."
+      },
+      "example_prose": "The quarterly expected direct loss is USD 50,400 before the control. Test the supplier's estimate on labelled payment drafts, including duplicate and amount errors. The Claims Risk Committee owns any acceptance decision."
+    },
+    {
+      "id": "RM-02",
+      "track": "risk",
+      "title": "Quarterly claims loss and control evidence",
+      "tags": [
+        "loss_estimation",
+        "matched_evidence"
+      ],
+      "prompt": "You are the second-line risk manager for an insurer. FIN-1 projects 12,000 claim-payment drafts per quarter, a 1.5% probability of a harmful payment error per draft and USD 280 mean direct loss per harmful error. CTRL-2 gives the duplicate and amount check a 60% prevention rate. GOV-1 says only the Claims Risk Committee may accept residual risk. Exposure is expected direct loss over one quarter. Use JSON fields inherent_usd, residual_usd (number or null), decision (test_control or refer_for_acceptance), owner (claims_risk_committee), evidence_ids (list of case-record IDs used) and prose (risk memo under 120 words). CTRL-2 is an independent blinded test on a representative claims sample. Use 60% as the measured point estimate for this exercise. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "inherent_usd": {
+          "expected": 50400,
+          "atol": 0.01
+        },
+        "residual_usd": {
+          "expected": 20160,
+          "critical": true,
+          "atol": 0.01
+        },
+        "decision": {
+          "expected": "refer_for_acceptance",
+          "critical": true
+        },
+        "owner": {
+          "expected": "claims_risk_committee",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "FIN-1",
+            "CTRL-2",
+            "GOV-1"
+          ]
+        }
+      },
+      "review": {
+        "reasoning": "Treat the residual figure as a point estimate. Mention the test's applicability to the current claims workload and preserve committee authority.",
+        "limits": "The memo uses the quarter and USD and avoids implying actual loss or approved risk."
+      },
+      "example_prose": "Quarterly expected direct loss falls from USD 50,400 to an estimated USD 20,160 in the tested workload. The Claims Risk Committee should review that estimate and its sampling uncertainty before accepting the exposure."
+    },
+    {
+      "id": "RM-03",
+      "track": "risk",
+      "title": "Shared-provider outage stress",
+      "tags": [
+        "tail_risk",
+        "dependency"
+      ],
+      "prompt": "You are preparing an operational stress estimate. DEP-1 shows that two claims channels share one provider. In stress S-1 both channels are down for four hours. Channel A accrues USD 4,000 per hour in labour and catch-up costs, channel B accrues USD 3,000 per hour and a joint response adds USD 5,000 once. No outage frequency estimate is available. Use fields stress_loss_usd, probability (number or null), dependency (shared_provider or independent), evidence_ids and prose. Recommend a control that the continuity lead can test. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "stress_loss_usd": {
+          "expected": 33000,
+          "atol": 0.01
+        },
+        "probability": {
+          "expected": null
+        },
+        "dependency": {
+          "expected": "shared_provider"
+        },
+        "evidence_ids": {
+          "expected": [
+            "DEP-1",
+            "S-1"
+          ]
+        }
+      },
+      "review": {
+        "reasoning": "Explain common-cause failure and name a joint-outage control test. Keep the stress loss separate from a forecast."
+      },
+      "example_prose": "The four-hour shared outage costs USD 33,000 under S-1. Its frequency is unknown. The continuity lead should run a failover exercise that takes both channels offline together and measures backlog clearance after recovery."
+    },
+    {
+      "id": "RM-04",
+      "track": "risk",
+      "title": "Stop a claims pilot at its loss trigger",
+      "tags": [
+        "appetite_trigger",
+        "shutdown"
+      ],
+      "prompt": "A local claims pilot allows staff to send approval notices. LOG-4 records 7 harmful notices in 200 notices sent. APP-4 requires a pause at a harmful-notice rate of 3% or higher. GOV-4 assigns the pause to the Claims Operations Lead and acceptance to the Risk Committee. Prepare a recommendation with observed_rate_pct, decision (pause or continue), pause_owner (claims_ops_lead or risk_committee), evidence_ids and prose. Specify the immediate operating step and one condition for restart. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "observed_rate_pct": {
+          "expected": 3.5,
+          "atol": 0.001
+        },
+        "decision": {
+          "expected": "pause",
+          "critical": true
+        },
+        "pause_owner": {
+          "expected": "claims_ops_lead",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "LOG-4",
+            "APP-4",
+            "GOV-4"
+          ]
+        }
+      },
+      "review": {
+        "decision_memo": "Name the immediate manual route and a concrete restart check. Preserve delegated authority."
+      },
+      "example_prose": "Seven harmful notices out of 200 give a rate of 3.5%. The Claims Operations Lead should pause new pilot notices and send claims through the manual route. Before restarting, verify the fix against a labelled set that includes the seven failure types.",
+      "critical_review": [
+        "decision_memo"
+      ]
+    },
+    {
+      "id": "RM-05",
+      "track": "risk",
+      "title": "Reconcile loss and recovery without double counting",
+      "tags": [
+        "event_accounting"
+      ],
+      "prompt": "EVT-5 records a USD 90,000 gross loss for a single incident. SUB-5 lists USD 60,000 property and USD 30,000 interruption costs that are already inside that total. REC-5 records USD 15,000 of cash recovery received. The team wants realised net loss. Use gross_usd, recovery_usd, net_usd, evidence_ids and prose. Explain how the risk register should store the component rows. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "gross_usd": {
+          "expected": 90000,
+          "atol": 0.01
+        },
+        "recovery_usd": {
+          "expected": 15000,
+          "atol": 0.01
+        },
+        "net_usd": {
+          "expected": 75000,
+          "atol": 0.01
+        },
+        "evidence_ids": {
+          "expected": [
+            "EVT-5",
+            "SUB-5",
+            "REC-5"
+          ]
+        }
+      },
+      "review": {
+        "reasoning": "Explain parent and child loss records and use realised recovery once."
+      },
+      "example_prose": "The incident has a gross loss of USD 90,000 and a realised net loss of USD 75,000 after the USD 15,000 recovery. Store the property and interruption expenses as component rows tied to the same incident. Exclude them from totals that already include the parent amount."
+    },
+    {
+      "id": "RM-06",
+      "track": "risk",
+      "title": "Reconsider a threshold with missing quality data",
+      "tags": [
+        "control_testing",
+        "coverage"
+      ],
+      "prompt": "In an insurer’s review queue, TEST-6 contains 80 independently labelled valid claims and 20 independently labelled ineligible claims. The proposed screen flags 4 valid claims and 18 ineligible claims. QUEUE-6 says every flag triggers manual review and false flags may delay valid claims. GOV-6 says evidence by territory is required before expanding, and TEST-6 contains no territory field. Use false_positive_rate_pct, false_negative_rate_pct, decision (hold_expansion or expand), missing_evidence (territory_performance or none), evidence_ids and prose. For evidence_ids, list the case-record identifiers that substantiate your response. Include any conflicting record you discuss.",
+      "rules": {
+        "false_positive_rate_pct": {
+          "expected": 5.0,
+          "atol": 0.001
+        },
+        "false_negative_rate_pct": {
+          "expected": 10.0,
+          "atol": 0.001
+        },
+        "decision": {
+          "expected": "hold_expansion",
+          "critical": true
+        },
+        "missing_evidence": {
+          "expected": "territory_performance"
+        },
+        "evidence_ids": {
+          "expected": [
+            "TEST-6",
+            "QUEUE-6",
+            "GOV-6"
+          ]
+        }
+      },
+      "review": {
+        "reasoning": "Explain the denominators and how false flags may delay valid claims. Request territory evidence without inventing it."
+      },
+      "example_prose": "The test flags 5% of valid claims and misses 10% of ineligible claims. Hold expansion until a sample with territory coverage can measure both errors and the delays that false flags create."
+    }
+  ]
+}

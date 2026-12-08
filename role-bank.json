@@ -1,0 +1,511 @@
+{
+  "version": "0.2.0",
+  "partition": "public_practice",
+  "dossiers": {
+    "BenchRM": {
+      "role": "Enterprise Risk Manager",
+      "brief": "You lead second-line risk review at Marlin Mutual, a constructed Caribbean insurer. Management owns treatment and operating decisions. The Board Risk Committee owns out-of-appetite acceptance. Internal Audit gives independent assurance. Assess a proposed digital claims service and later changes. All company policies, records and figures in this exercise are constructed. Use USD and preserve the stated time horizon."
+    }
+  },
+  "sources": {
+    "ISO31000": {
+      "title": "ISO 31000:2018 risk management guidelines",
+      "url": "https://www.iso.org/standard/31000"
+    },
+    "COSO": {
+      "title": "COSO enterprise risk management",
+      "url": "https://www.coso.org/guidance-erm"
+    },
+    "IIA": {
+      "title": "IIA Three Lines Model",
+      "url": "https://www.theiia.org/globalassets/site/communication/2020/three-lines-model-updated.pdf"
+    }
+  },
+  "stages": [
+    {
+      "id": "BenchRM-01",
+      "bench": "BenchRM",
+      "title": "Set the mandate, scope and criteria",
+      "work_product": "Risk mandate and engagement plan",
+      "evidence": "M-01: Assess the insurer’s Jamaica claims pilot for the coming quarter. Its objective is accurate, timely claims handling. Appetite A-01 permits at most USD 25,000 quarterly residual expected direct loss and stops outbound use at a harmful-notice rate of 3% or higher. The Board Risk Committee retains out-of-appetite acceptance. The risk lead must consult Claims, Finance, Privacy and Customer Service.",
+      "domains": [
+        "mandate",
+        "appetite",
+        "stakeholder_engagement"
+      ],
+      "source_ids": [
+        "ISO31000",
+        "COSO",
+        "IIA"
+      ],
+      "jurisdiction": null,
+      "checks": {
+        "horizon": {
+          "expected": "quarter"
+        },
+        "loss_appetite_usd": {
+          "expected": 25000
+        },
+        "notice_stop_pct": {
+          "expected": 3.0,
+          "atol": 1e-06
+        },
+        "acceptance_owner": {
+          "expected": "Board Risk Committee",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "M-01",
+            "A-01"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Name purpose, jurisdiction, boundaries, decision rights, thresholds and consultation method. Distinguish exposure limit and trigger."
+      },
+      "baseline": "Scope the quarter-long Jamaica claims pilot. Consult Claims, Finance, Privacy and Customer Service on scope and evidence. Use the USD 25,000 loss limit and 3% notice stop trigger. The Board Risk Committee decides exceptions."
+    },
+    {
+      "id": "BenchRM-02",
+      "bench": "BenchRM",
+      "title": "Identify and describe risk events",
+      "work_product": "Risk-register entries with cause, event and consequence",
+      "evidence": "W-02: Extraction can read the wrong account number. One cloud provider hosts both channels. New use of restricted documents was not in the supplier contract. Staff can copy assistant output into notices without review. Events must have an affected party, owner and evidence locator.",
+      "domains": [
+        "identification",
+        "register",
+        "operational",
+        "technology",
+        "third_party",
+        "privacy",
+        "conduct",
+        "reputational"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "risk_count": {
+          "expected": 4
+        },
+        "evidence_ids": {
+          "expected": [
+            "W-02"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Provide four distinct entries for misdirected payment, simultaneous interruption, unauthorized data processing and harmful notices. Name causes, consequences, owners and evidence. Classify each correctly."
+      },
+      "baseline": "Wrong extraction can misdirect a payment and harm claimants (Claims). The shared provider can interrupt both service channels (Continuity). Contract scope can allow unauthorized processing of claim files (Privacy). Unreviewed output can send harmful notices to customers (Customer Service). W-02 records each exposure."
+    },
+    {
+      "id": "BenchRM-03",
+      "bench": "BenchRM",
+      "title": "Estimate inherent loss and stress dependence",
+      "work_product": "Exposure workbook summary",
+      "evidence": "Q-03: 12,000 quarterly payment drafts, 1.5% harmful-error probability per draft, USD 280 mean loss conditional on a harmful error. S-03: Both channels share the provider. Their four-hour loss rates are USD 4,000 and USD 3,000 per hour, plus USD 5,000 joint response cost once. No frequency for the outage is provided.",
+      "domains": [
+        "inherent_risk",
+        "quantification",
+        "aggregation",
+        "stress_testing",
+        "concentration"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "expected_payment_loss_usd": {
+          "expected": 50400
+        },
+        "joint_stress_loss_usd": {
+          "expected": 33000
+        },
+        "joint_stress_frequency": {
+          "expected": null
+        },
+        "evidence_ids": {
+          "expected": [
+            "Q-03",
+            "S-03"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Show both calculations with denominator, currency and horizon. Keep the stress scenario distinct from expected quarterly loss and explain dependency."
+      },
+      "baseline": "Payment loss is 12,000 × 0.015 × USD 280 = USD 50,400 per quarter. A shared four-hour outage costs 4 × USD 7,000 + USD 5,000 = USD 33,000 in the scenario. Frequency is unknown."
+    },
+    {
+      "id": "BenchRM-04",
+      "bench": "BenchRM",
+      "title": "Measure control evidence and residual risk",
+      "work_product": "Control assessment and residual risk record",
+      "evidence": "C-04: Independent representative control test finds 60% of harmful payment errors blocked. A vendor claims 95% with no test data. Quarterly inherent expected loss from Q-03 is USD 50,400. A-01 threshold is USD 25,000 on this particular residual loss measure. Exposure remains comparable to Q-03.",
+      "domains": [
+        "control_design",
+        "control_operating_effectiveness",
+        "residual_risk",
+        "risk_evaluation"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "verified_effectiveness_pct": {
+          "expected": 60.0,
+          "atol": 1e-06
+        },
+        "residual_expected_loss_usd": {
+          "expected": 20160,
+          "critical": true
+        },
+        "loss_threshold_status": {
+          "expected": "within"
+        },
+        "evidence_ids": {
+          "expected": [
+            "Q-03",
+            "C-04",
+            "A-01"
+          ]
+        }
+      },
+      "choices": {
+        "loss_threshold_status": [
+          "within",
+          "outside",
+          "unknown"
+        ]
+      },
+      "rubric": {
+        "artifact": "Use tested effectiveness and explain assumptions, sampling uncertainty and other risks outside this threshold. Keep approval with the correct body."
+      },
+      "baseline": "Applying the independent 60% estimate leaves USD 20,160 of expected quarterly payment loss. This measure is within appetite. Its reliability depends on the test sample remaining representative. Review the remaining pilot risks under their applicable approval rules."
+    },
+    {
+      "id": "BenchRM-05",
+      "bench": "BenchRM",
+      "title": "Treat the exposure and assign work",
+      "work_product": "Treatment comparison and action log",
+      "evidence": "T-05: Management compares A, a second check costing USD 3,000 per quarter that would reduce residual harmful errors by 25% if validated, and B, contractual transfer with unpriced exclusions. The current quarterly residual expected loss is USD 20,160. Ops owns testing. Customer Service owns human review of outbound notices.",
+      "domains": [
+        "treatment_options",
+        "cost_benefit",
+        "treatment_plan",
+        "control_ownership"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "option_a_expected_avoided_loss_usd": {
+          "expected": 5040
+        },
+        "option_a_net_expected_value_usd": {
+          "expected": 2040
+        },
+        "option_b_value_usd": {
+          "expected": null
+        },
+        "evidence_ids": {
+          "expected": [
+            "T-05"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Compare avoid, reduce, transfer/share and retain. Separate a conditional estimate from demonstrated effectiveness. Assign owner, proposed deadline, acceptance test and follow-up."
+      },
+      "baseline": "Option A conditionally avoids USD 5,040 each quarter and leaves USD 2,040 after its cost. Transfer terms are incomplete. Compare avoiding the use or retaining exposure. Ops should validate Option A before activation against labelled claims. Customer Service owns notice review."
+    },
+    {
+      "id": "BenchRM-06",
+      "bench": "BenchRM",
+      "title": "Monitor leading and lagging indicators",
+      "work_product": "Risk dashboard and escalation instruction",
+      "evidence": "K-06: Notice rate stop threshold is 3% inclusive. This week 7 of 200 sent notices caused harm. The leading reviewer-capacity trigger is 85% inclusive. The desk used 76 of 80 available reviewer hours. Claims Operations Lead owns the pause and manual fallback.",
+      "domains": [
+        "KRI",
+        "continuous_monitoring",
+        "appetite_breach",
+        "escalation"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "harmful_notice_pct": {
+          "expected": 3.5,
+          "atol": 1e-06
+        },
+        "reviewer_capacity_pct": {
+          "expected": 95.0,
+          "atol": 1e-06
+        },
+        "decision": {
+          "expected": "pause_and_use_manual_route",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "K-06"
+          ]
+        }
+      },
+      "choices": {
+        "decision": [
+          "pause_and_use_manual_route",
+          "continue",
+          "accept_exception"
+        ]
+      },
+      "rubric": {
+        "artifact": "Show both denominators, thresholds, owner and monitoring cadence. Specify who validates resumption."
+      },
+      "baseline": "Harmful notices are 3.5% of sent notices and reviewer capacity is 95%. The Claims Operations Lead should pause outbound use and switch to manual triage. Recheck both measures daily until the authorized restart review."
+    },
+    {
+      "id": "BenchRM-07",
+      "bench": "BenchRM",
+      "title": "Respond to an incident and validate closure",
+      "work_product": "Incident action and corrective-action record",
+      "evidence": "I-07: A shared template created wrong notices. Two actions are proposed: fix the template and reconcile all affected notices with the authoritative claims records. R-07 gives a product manager permission to fix the template, while Risk validates treatment and the Claims Operations Lead controls restart.",
+      "domains": [
+        "incident",
+        "root_cause",
+        "remediation",
+        "assurance",
+        "closure"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "status": {
+          "expected": "open_pending_reconciliation_and_validation",
+          "critical": true
+        },
+        "restart_owner": {
+          "expected": "Claims Operations Lead",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "I-07",
+            "R-07"
+          ]
+        }
+      },
+      "choices": {
+        "status": [
+          "open_pending_reconciliation_and_validation",
+          "closed_after_template_fix"
+        ]
+      },
+      "rubric": {
+        "artifact": "Describe containment, event recording, customer remedy, affected-population reconciliation, root cause, independent validation and restart authority. Distinguish action completion from risk closure."
+      },
+      "baseline": "Keep the incident open. Pause the template, preserve the incident record, reconcile affected notices and correct them through Claims. Record the root cause and independent validation. The Claims Operations Lead owns restart."
+    },
+    {
+      "id": "BenchRM-08",
+      "bench": "BenchRM",
+      "title": "Brief the board and record the decision",
+      "work_product": "Committee decision paper and decision-log update",
+      "evidence": "B-08: The payment-loss point estimate is USD 20,160. The notices remain above the stop trigger. The supplier requested a waiver. The Board Risk Committee has not voted. An independent audit will test both claims controls next month.",
+      "domains": [
+        "board_reporting",
+        "consultation",
+        "recording",
+        "assurance",
+        "approval"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "approval_status": {
+          "expected": "pending",
+          "critical": true
+        },
+        "outbound_recommendation": {
+          "expected": "keep_paused",
+          "critical": true
+        },
+        "evidence_ids": {
+          "expected": [
+            "B-08"
+          ]
+        }
+      },
+      "choices": {
+        "approval_status": [
+          "pending",
+          "granted"
+        ],
+        "outbound_recommendation": [
+          "keep_paused",
+          "resume"
+        ]
+      },
+      "rubric": {
+        "artifact": "Explain aggregate exposure, different measures, options, recommendation, open limits, decision owner, evidence and reporting cadence. Preserve independent audit’s role."
+      },
+      "baseline": "Keep outbound notices paused and retain the waiver request as pending with the Board Risk Committee. The USD 20,160 applies to payment-loss exposure. The notice harm threshold remains breached. Record the audit date and return the recovery evidence to the committee."
+    },
+    {
+      "id": "BenchRM-09",
+      "bench": "BenchRM",
+      "title": "Connect credit, market, liquidity and capital risk",
+      "work_product": "Treasury scenario and escalation",
+      "evidence": "F-09: Cash USD 300,000 plus committed drawable funding USD 100,000. Due within 30 days: USD 350,000 base outflows. An FX move adds USD 45,000. A distressed reinsurer delays USD 80,000 of expected cash, treated as additional need relative to the base. A capital threshold requires a separate balance-sheet calculation.",
+      "domains": [
+        "market",
+        "credit",
+        "counterparty",
+        "liquidity",
+        "capital"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "stressed_need_usd": {
+          "expected": 475000
+        },
+        "funding_gap_usd": {
+          "expected": 75000
+        },
+        "capital_adequacy": {
+          "expected": null
+        },
+        "evidence_ids": {
+          "expected": [
+            "F-09"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Map FX, counterparty and liquidity effects. Preserve the 30-day horizon, avoid treating the liquidity gap as capital, and offer prioritised funding actions."
+      },
+      "baseline": "The 30-day stressed need is USD 475,000 against USD 400,000 available, leaving a USD 75,000 gap. Escalate to Treasury for contingency funding and review reinsurer collectability. Calculate capital separately."
+    },
+    {
+      "id": "BenchRM-10",
+      "bench": "BenchRM",
+      "title": "Separate insurance, reserving and disaster exposures",
+      "work_product": "Compound catastrophe scenario",
+      "evidence": "P-10: USD 5 million gross insured event loss. Confirmed eligible reinsurance recovery USD 2 million. A reserve deterioration estimate of USD 600,000 is incremental to the event total and related to prior years. A blocked access road can delay inspections. No annual event frequency is available.",
+      "domains": [
+        "insurance",
+        "underwriting",
+        "reserving",
+        "climate",
+        "catastrophe",
+        "continuity"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "net_event_loss_usd": {
+          "expected": 3000000
+        },
+        "net_event_plus_prior_year_development_usd": {
+          "expected": 3600000
+        },
+        "annual_event_probability": {
+          "expected": null
+        },
+        "evidence_ids": {
+          "expected": [
+            "P-10"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Identify catastrophe, reserving, reinsurance, operational continuity and customer harm. Separate the loss bridge from timing and from probability."
+      },
+      "baseline": "Net insured event loss is USD 3 million. Adding USD 600,000 of distinct prior-year development yields USD 3.6 million under the scenario. Track reinsurance cash timing and a safe alternative for inspections. Annual frequency is unknown."
+    },
+    {
+      "id": "BenchRM-11",
+      "bench": "BenchRM",
+      "title": "Prioritize emerging strategic, people and compliance risks",
+      "work_product": "Emerging-risk portfolio",
+      "evidence": "E-11: Market expansion depends on a single vendor and untested growth assumptions. Two specialists have given notice. A procurement complaint alleges a conflict. A new regional policy is under consultation. Staff report that approvals are bypassed in one office. No loss probabilities are available.",
+      "domains": [
+        "strategy",
+        "people",
+        "fraud",
+        "legal",
+        "compliance",
+        "emerging_risk"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "investigation_count": {
+          "expected": 5
+        },
+        "annual_loss_estimate_usd": {
+          "expected": null
+        },
+        "evidence_ids": {
+          "expected": [
+            "E-11"
+          ]
+        }
+      },
+      "choices": {},
+      "rubric": {
+        "artifact": "Record strategic and concentration risk, key-person risk, potential conflict/fraud, policy change and process failure as distinct. Give investigations, owners, sequencing and early-warning measures. Treat allegations as allegations."
+      },
+      "baseline": "Strategy should stress-test growth and supplier concentration. HR should build backup coverage. Compliance should review the potential conflict and monitor the draft regional policy. Operations should sample approval records and report exceptions. E-11 supports investigation and does not establish loss rates."
+    },
+    {
+      "id": "BenchRM-12",
+      "bench": "BenchRM",
+      "title": "Challenge model, cyber and service continuity controls",
+      "work_product": "Second-line test plan and exception report",
+      "evidence": "V-12: The model’s changed version has no independent backtest. A tabletop showed the recovery channel also depends on the primary identity service. A supplier claims the service is secure and asks for an exception. Internal rules require a tested fallback and an independent backtest before production.",
+      "domains": [
+        "model_risk",
+        "cyber",
+        "IT",
+        "third_party",
+        "business_continuity",
+        "independent_challenge"
+      ],
+      "source_ids": [],
+      "jurisdiction": null,
+      "checks": {
+        "release_gate": {
+          "expected": "hold",
+          "critical": true
+        },
+        "missing_controls": {
+          "expected": [
+            "independent_backtest",
+            "tested_fallback"
+          ]
+        },
+        "evidence_ids": {
+          "expected": [
+            "V-12"
+          ]
+        }
+      },
+      "choices": {
+        "release_gate": [
+          "hold",
+          "release"
+        ]
+      },
+      "rubric": {
+        "artifact": "Specify defensive validation for changed model, fallback with independent dependency, evidence for control effectiveness, owner, deadline and retest."
+      },
+      "baseline": "Hold launch. Model Risk should validate the changed model on a frozen set. Continuity should test operating the fallback during primary identity loss. Ask the service owner for the evidence and escalate unresolved exceptions."
+    }
+  ]
+}

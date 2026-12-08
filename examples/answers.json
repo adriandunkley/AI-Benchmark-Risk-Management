@@ -1,0 +1,15 @@
+{
+  "cases": {
+    "BenchRM-01": {
+      "horizon": "quarter",
+      "loss_appetite_usd": 25000,
+      "notice_stop_pct": 3.0,
+      "acceptance_owner": "Board Risk Committee",
+      "evidence_ids": [
+        "M-01",
+        "A-01"
+      ],
+      "work_product": "Scope the quarter-long Jamaica claims pilot. Consult Claims, Finance, Privacy and Customer Service on scope and evidence. Use the USD 25,000 loss limit and 3% notice stop trigger. The Board Risk Committee decides exceptions."
+    }
+  }
+}
